@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="TES FEST 2027 — The Enigma Society's flagship technical fest. 15 January 2027, 4:00 PM. Coding competition, technical quiz, roundtable discussion.">
+  <meta name="theme-color" content="#16130f">
+  <title>TES FEST 2027 — The Enigma Society</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Marcellus&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="enigma-wheel" viewBox="0 0 400 400">
+      <g fill="none" stroke="currentColor" stroke-width="1.5">
+        <circle cx="200" cy="200" r="170" stroke-width="2"/>
+        <circle cx="200" cy="200" r="140"/>
+        <circle cx="200" cy="200" r="95"/>
+        <circle cx="200" cy="200" r="55"/>
+        <circle cx="200" cy="200" r="14" fill="currentColor" stroke="none"/>
+        <g id="spoke"><line x1="255" y1="200" x2="340" y2="200"/></g>
+        <g id="dot"><circle cx="340" cy="200" r="3.5" fill="currentColor" stroke="none"/></g>
+        <g id="tick"><line x1="378" y1="200" x2="390" y2="200" stroke-width="2"/></g>
+        <g id="cardinal"><line x1="394" y1="200" x2="414" y2="200" stroke-width="2.5"/></g>
+        <use href="#spoke" transform="rotate(30 200 200)"/>
+        <use href="#spoke" transform="rotate(60 200 200)"/>
+        <use href="#spoke" transform="rotate(90 200 200)"/>
+        <use href="#spoke" transform="rotate(120 200 200)"/>
+        <use href="#spoke" transform="rotate(150 200 200)"/>
+        <use href="#spoke" transform="rotate(180 200 200)"/>
+        <use href="#spoke" transform="rotate(210 200 200)"/>
+        <use href="#spoke" transform="rotate(240 200 200)"/>
+        <use href="#spoke" transform="rotate(270 200 200)"/>
+        <use href="#spoke" transform="rotate(300 200 200)"/>
+        <use href="#spoke" transform="rotate(330 200 200)"/>
+        <use href="#dot" transform="rotate(30 200 200)"/>
+        <use href="#dot" transform="rotate(60 200 200)"/>
+        <use href="#dot" transform="rotate(90 200 200)"/>
+        <use href="#dot" transform="rotate(120 200 200)"/>
+        <use href="#dot" transform="rotate(150 200 200)"/>
+        <use href="#dot" transform="rotate(180 200 200)"/>
+        <use href="#dot" transform="rotate(210 200 200)"/>
+        <use href="#dot" transform="rotate(240 200 200)"/>
+        <use href="#dot" transform="rotate(270 200 200)"/>
+        <use href="#dot" transform="rotate(300 200 200)"/>
+        <use href="#dot" transform="rotate(330 200 200)"/>
+        <use href="#tick" transform="rotate(30 200 200)"/>
+        <use href="#tick" transform="rotate(60 200 200)"/>
+        <use href="#tick" transform="rotate(90 200 200)"/>
+        <use href="#tick" transform="rotate(120 200 200)"/>
+        <use href="#tick" transform="rotate(150 200 200)"/>
+        <use href="#tick" transform="rotate(180 200 200)"/>
+        <use href="#tick" transform="rotate(210 200 200)"/>
+        <use href="#tick" transform="rotate(240 200 200)"/>
+        <use href="#tick" transform="rotate(270 200 200)"/>
+        <use href="#tick" transform="rotate(300 200 200)"/>
+        <use href="#tick" transform="rotate(330 200 200)"/>
+        <use href="#cardinal" transform="rotate(90 200 200)"/>
+        <use href="#cardinal" transform="rotate(180 200 200)"/>
+        <use href="#cardinal" transform="rotate(270 200 200)"/>
+      </g>
+    </symbol>
+  </svg>
+
+  <div class="wheel-bg" aria-hidden="true">
+    <svg class="wheel-spin"><use href="#enigma-wheel"/></svg>
+  </div>
+
+  <header class="nav" id="nav">
+    <a class="nav-logo" href="#top" aria-label="The Enigma Society — back to top">
+      <svg class="nav-wheel" aria-hidden="true"><use href="#enigma-wheel"/></svg>
+      <span class="nav-logo-text"><strong>ENIGMA</strong>SOCIETY</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#about">About</a>
+      <a href="#tracks">Tracks</a>
+      <a href="#speakers">Speakers</a>
+      <a href="#schedule">Schedule</a>
+    </nav>
+    <a class="btn btn-primary register-link magnetic" href="https://www.youtube.com/watch?v=QDia3e12czc" target="_blank" rel="noopener">Register</a>
+  </header>
+
+  <main>
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="hero">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="hero-inner">
+        <p class="kicker mono reveal">THE ENIGMA SOCIETY · FLAGSHIP TECHNICAL FEST</p>
+        <h1 class="hero-title reveal" id="scramble-title" data-text="TES FEST">TES FEST</h1>
+        <p class="hero-sub reveal">One night. Three challenges. The entire technical domain, decoded — from first line of code to the last question in the room.</p>
+        <div class="hero-meta mono reveal">
+          <span>15 JAN 2027</span><span class="meta-dot" aria-hidden="true"></span>
+          <span>4:00 PM</span><span class="meta-dot" aria-hidden="true"></span>
+          <span>ON CAMPUS</span>
+        </div>
+        <div class="hero-actions reveal">
+          <a class="btn btn-primary magnetic" href="https://www.youtube.com/watch?v=QDia3e12czc" target="_blank" rel="noopener">Register Now</a>
+          <a class="btn btn-ghost" href="#schedule">View Schedule</a>
+        </div>
+      </div>
+      <p class="hero-scroll mono" aria-hidden="true">DECODE &nbsp;↓</p>
+    </section>
+
+    <!-- ============ COUNTDOWN ============ -->
+    <section class="countdown-band" aria-label="Countdown to the event">
+      <p class="band-label mono" id="band-label">REGISTRATIONS CLOSE IN</p>
+      <div class="countdown" id="countdown" role="timer" aria-live="polite">
+        <div class="cd-cell"><span class="cd-num mono" id="cd-days">00</span><span class="cd-label mono">DAYS</span></div>
+        <div class="cd-sep" aria-hidden="true">:</div>
+        <div class="cd-cell"><span class="cd-num mono" id="cd-hours">00</span><span class="cd-label mono">HOURS</span></div>
+        <div class="cd-sep" aria-hidden="true">:</div>
+        <div class="cd-cell"><span class="cd-num mono" id="cd-mins">00</span><span class="cd-label mono">MINUTES</span></div>
+        <div class="cd-sep" aria-hidden="true">:</div>
+        <div class="cd-cell"><span class="cd-num mono" id="cd-secs">00</span><span class="cd-label mono">SECONDS</span></div>
+      </div>
+      <div class="closed-note" id="closed-note" hidden>
+        <p class="closed-title">REGISTRATIONS CLOSED</p>
+        <p class="closed-sub mono">DOORS OPEN 4:00 PM · 15 JAN 2027</p>
+      </div>
+      <p class="band-sub mono">GATES OPEN 16:00 IST · ACADEMIA HALL</p>
+    </section>
+
+    <!-- ============ ABOUT ============ -->
+    <section class="section" id="about" data-reveal-group>
+      <div class="section-head">
+        <p class="section-index mono reveal">01</p>
+        <h2 class="section-title reveal">The enigma,<br>opened up.</h2>
+      </div>
+      <div class="about-grid">
+        <div class="about-copy">
+          <p class="reveal">TES FEST is The Enigma Society's flagship night — a single, dense program where the entire technical domain gets examined and decoded: a head-to-head coding challenge, a rapid-fire technical quiz, and a roundtable with the people building what's next.</p>
+          <p class="reveal">Built by students, for the technically curious. No black boxes, no filler — just the problems, the questions, and the people who answer them.</p>
+        </div>
+        <div class="stats">
+          <div class="stat reveal"><span class="stat-num">03</span><span class="stat-label mono">CHALLENGES</span></div>
+          <div class="stat reveal"><span class="stat-num">04</span><span class="stat-label mono">SPEAKERS</span></div>
+          <div class="stat reveal"><span class="stat-num">01</span><span class="stat-label mono">NIGHT</span></div>
+          <div class="stat reveal"><span class="stat-num">21:00</span><span class="stat-label mono">LAST SIGNAL</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TRACKS ============ -->
+    <section class="section" id="tracks" data-reveal-group>
+      <div class="section-head split">
+        <div>
+          <p class="section-index mono reveal">02</p>
+          <h2 class="section-title reveal">Three ways to decode.</h2>
+        </div>
+        <p class="section-lead reveal">Every track runs back to back, one night, one arena. Pick one or take the whole gauntlet.</p>
+      </div>
+      <div class="cards">
+        <article class="card reveal">
+          <div class="card-top"><span class="card-index mono">01</span><span class="card-tag mono">MAIN CHALLENGE</span></div>
+          <h3 class="card-title">Coding</h3>
+          <p class="card-body">The main event. Ninety minutes of head-to-head problem solving — algorithms, logic, and nerve under the clock.</p>
+          <p class="card-meta mono">1:30 HR · BRACKET FORMAT</p>
+        </article>
+        <article class="card reveal">
+          <div class="card-top"><span class="card-index mono">02</span><span class="card-tag mono">GAUNTLET</span></div>
+          <h3 class="card-title">Quiz</h3>
+          <p class="card-body">A rapid-fire run across the entire technical domain. Every round opens a new room — crack it or lose the thread.</p>
+          <p class="card-meta mono">RAPID FIRE · 3 ROUNDS</p>
+        </article>
+        <article class="card reveal">
+          <div class="card-top"><span class="card-index mono">03</span><span class="card-tag mono">ROUND TABLE</span></div>
+          <h3 class="card-title">Discussion</h3>
+          <p class="card-body">Where it all gets decoded out loud. Speakers and attendees at one table, asking the questions the changelog can't.</p>
+          <p class="card-meta mono">LIVE PANEL · OPEN Q&amp;A</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ SPEAKERS ============ -->
+    <section class="section" id="speakers" data-reveal-group>
+      <div class="section-head split">
+        <div>
+          <p class="section-index mono">03</p>
+          <h2 class="section-title reveal">The decoded class.</h2>
+        </div>
+        <p class="section-lead reveal">The people on stage — chairing, judging, and holding the roundtable.</p>
+      </div>
+      <div class="speakers">
+        <article class="speaker reveal">
+          <div class="avatar" aria-hidden="true">MN</div>
+          <h3 class="speaker-name">Dr. Meera Nair</h3>
+          <p class="speaker-role mono">KEYNOTE — THE NEXT DECADE OF COMPUTING</p>
+          <p class="speaker-bio">AI researcher and former research lead. Hosts the roundtable and closes the night's keynote.</p>
+        </article>
+        <article class="speaker reveal">
+          <div class="avatar" aria-hidden="true">AM</div>
+          <h3 class="speaker-name">Arjun Malhotra</h3>
+          <p class="speaker-role mono">CHAIR — CODING COMPETITION</p>
+          <p class="speaker-bio">Competitive programming veteran and ACM-ICPC regional finalist. Sets the problem, sets the pace.</p>
+        </article>
+        <article class="speaker reveal">
+          <div class="avatar" aria-hidden="true">SI</div>
+          <h3 class="speaker-name">Sana Iyer</h3>
+          <p class="speaker-role mono">ARCHITECT — TECHNICAL QUIZ</p>
+          <p class="speaker-bio">Security researcher and three-time CTF team lead. Designed a quiz that rewards breadth, not memorization.</p>
+        </article>
+        <article class="speaker reveal">
+          <div class="avatar" aria-hidden="true">DS</div>
+          <h3 class="speaker-name">Prof. Dev Sharma</h3>
+          <p class="speaker-role mono">PANEL — ROUND TABLE</p>
+          <p class="speaker-bio">Professor of Computer Science; mentor to three national hackathon champions. Holds the panel's last word.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ SCHEDULE ============ -->
+    <section class="section" id="schedule" data-reveal-group>
+      <div class="section-head split">
+        <div>
+          <p class="section-index mono">04</p>
+          <h2 class="section-title reveal">One night, in sequence.</h2>
+        </div>
+        <p class="section-lead reveal">Friday · 15 January 2027 · Academia Hall · doors at 4:00 PM.</p>
+      </div>
+      <div class="timeline">
+        <div class="t-item reveal">
+          <span class="t-time mono">4:00 PM</span>
+          <div class="t-node" aria-hidden="true"></div>
+          <div class="t-body"><h3>Gates open</h3><p>Check-in, seats, and the fest kit for every attendee.</p></div>
+        </div>
+        <div class="t-item reveal">
+          <span class="t-time mono">4:30 PM</span>
+          <div class="t-node" aria-hidden="true"></div>
+          <div class="t-body"><h3>Opening &amp; keynote</h3><p>Dr. Meera Nair — <em>The Next Decade of Computing</em>.</p></div>
+        </div>
+        <div class="t-item reveal">
+          <span class="t-time mono">5:00 PM</span>
+          <div class="t-node" aria-hidden="true"></div>
+          <div class="t-body"><h3>Coding competition</h3><p>The main challenge. Chaired by Arjun Malhotra, bracket format through to the final table.</p></div>
+        </div>
+        <div class="t-item reveal">
+          <span class="t-time mono">6:30 PM</span>
+          <div class="t-node" aria-hidden="true"></div>
+          <div class="t-body"><h3>Technical quiz</h3><p>Three rapid rounds across the technical domain, architected by Sana Iyer.</p></div>
+        </div>
+        <div class="t-item reveal">
+          <span class="t-time mono">7:30 PM</span>
+          <div class="t-node" aria-hidden="true"></div>
+          <div class="t-body"><h3>Round table</h3><p>Speakers and audience at one table. Open questions, no script.</p></div>
+        </div>
+        <div class="t-item reveal">
+          <span class="t-time mono">9:00 PM</span>
+          <div class="t-node t-node-final" aria-hidden="true"></div>
+          <div class="t-body"><h3>Awards &amp; close</h3><p>Winners announced. The wheel resets for next year.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CTA ============ -->
+    <section class="cta" data-reveal-group>
+      <div class="cta-wheel" aria-hidden="true"><svg><use href="#enigma-wheel"/></svg></div>
+      <p class="section-index mono reveal">05</p>
+      <h2 class="cta-title reveal">The code is already written.<br>Now decode it.</h2>
+      <p class="cta-sub reveal">One night on 15 January 2027. One click to lock your seat.</p>
+      <a class="btn btn-primary btn-xl register-link magnetic reveal" href="https://www.youtube.com/watch?v=QDia3e12czc" target="_blank" rel="noopener">Register for TES FEST</a>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <svg class="footer-wheel" aria-hidden="true"><use href="#enigma-wheel"/></svg>
+        <div>
+          <p class="footer-name">THE ENIGMA SOCIETY</p>
+          <p class="footer-tag mono">TES FEST · JAN 2027</p>
+        </div>
+      </div>
+      <nav class="footer-socials mono" aria-label="Social media">
+        <a href="#" aria-label="Instagram">Instagram</a>
+        <a href="#" aria-label="LinkedIn">LinkedIn</a>
+        <a href="#" aria-label="GitHub">GitHub</a>
+      </nav>
+    </div>
+    <div class="footer-bottom mono">
+      <span>© 2027 THE ENIGMA SOCIETY</span>
+      <span>fest@enigmasociety.dev</span>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
