@@ -31,6 +31,7 @@ function updateCountdown() {
   if (diff <= 0) {
     countdownEl.hidden = true;
     closedNote.hidden = false;
+    document.getElementById("band-register")?.remove();
     document.getElementById("band-label").textContent = "STATUS";
     document.querySelectorAll(".register-link").forEach((btn) => {
       btn.classList.add("is-closed");
