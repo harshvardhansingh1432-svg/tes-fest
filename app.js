@@ -155,7 +155,7 @@ const progressRule=$('.read-progress'), outro=$('.end h2');
 const desktop=matchMedia('(min-width:901px) and (min-height:671px)');
 const phone=matchMedia('(max-width:760px) and (min-height:760px)');
 const clamp01=n=>Math.max(0,Math.min(1,n));
-const passages=[...$$('#about .lead,#speakers .lead')].map(el=>{
+const passages=[...$$('#about .lead')].map(el=>{
   const walker=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);
   const nodes=[];
   while(walker.nextNode()) nodes.push(walker.currentNode);
@@ -264,6 +264,7 @@ addEventListener('resize',scrollFrame);
 new ResizeObserver(scrollFrame).observe(document.body);
 function syncMotion(){
   document.body.classList.toggle('paused',paused);
+  window.dispatchEvent(new CustomEvent('tes-motion',{detail: paused}));
   hero.classList.toggle('offscreen',!visible);
   control.title=paused?'Play animation':'Pause animation';
   control.setAttribute('aria-label',control.title);
