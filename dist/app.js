@@ -147,8 +147,98 @@ function loop(t){
   }
   frame=requestAnimationFrame(loop);
 }
+// Scroll studies from 21st.dev: @kedhareswer/tilt-stack-scroll,
+// @ibelick/scroll-progress and @cnippet-dev/text-reveal.
+// Keep ordinary anchor navigation and native scrolling, with no runtime imports.
+const deck=$('.tracks'), cards=[...$$('.slot')], buttons=[...$$('.jump-list button')];
+const progressRule=$('.read-progress'), outro=$('.end h2');
+const desktop=matchMedia('(min-width:901px) and (min-height:671px)');
+const phone=matchMedia('(max-width:760px) and (min-height:760px)');
+const clamp01=n=>Math.max(0,Math.min(1,n));
+const passages=[...$$('#about .lead,#speakers .lead')].map(el=>{
+  const walker=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);
+  const nodes=[];
+  while(walker.nextNode()) nodes.push(walker.currentNode);
+  for(const node of nodes){
+    const frag=document.createDocumentFragment();
+    for(const word of node.data.split(/(\s+)/)){
+      if(!word.trim()){frag.append(word);continue}
+      const span=document.createElement('span');
+      span.className='reveal-words';span.textContent=word;frag.append(span);
+    }
+    node.replaceWith(frag);
+  }
+  return {el,words:el.querySelectorAll('.reveal-words'),last:-1};
+});
+function updateStory(){
+  const height=innerHeight;
+  const motion=!paused&&!motionPref.matches;
+  const canStack=motion&&(desktop.matches||phone.matches)&&cards.every(c=>c.offsetHeight<height-190);
+  deck.classList.toggle('deck-on',canStack);
+  const extent=document.documentElement.scrollHeight-height;
+  const stage=deck.getBoundingClientRect();
+  const bar=$('header').offsetHeight;
+  const anchor=bar+(phone.matches?56:height*.1);
+  const step=cards[0].offsetHeight+parseFloat(getComputedStyle(deck).rowGap);
+  const pos=(anchor-stage.top)/step;
+  const current=Math.max(0,Math.min(cards.length-1,Math.round(pos)));
+  const endTop=outro.getBoundingClientRect().top;
+  const starts=passages.map(p=>p.el.getBoundingClientRect().top);
+  progressRule.style.setProperty('--read',clamp01(scrollY/Math.max(1,extent)));
+  figure.style.setProperty('--lift',(motion?Math.min(scrollY,hero.offsetHeight)*.18:0)+'px');
+  if(desktop.matches){
+    const counter=$('#track-number');
+    const digit=String(current+1).padStart(2,'0');
+    if(counter.textContent!==digit)counter.textContent=digit;
+    $('.rail').style.setProperty('--filled',motion?Math.max(1/3,clamp01((1+pos)/3)):(current+1)/3);
+    buttons.forEach((btn,i)=>{
+      if(i===current)btn.setAttribute('aria-current','step');
+      else btn.removeAttribute('aria-current');
+    });
+  }
+  if(canStack && stage.top<height && stage.bottom>0){
+    cards.forEach((card,i)=>{
+      const depth=Math.max(0,Math.min(pos-i,2));
+      const approaching=i===0?0:clamp01(i-pos);
+      const tilt=approaching**2*(i===1?1:-1);
+      const style=card.style;
+      style.setProperty('--lean',tilt*(phone.matches?1:3)+'deg');
+      style.setProperty('--pitch',approaching*7-depth*3+'deg');
+      style.setProperty('--size',1-.052*depth-.035*approaching);
+      style.setProperty('--light',1-.23*depth);
+      style.setProperty('--recede',-13*depth+'px');
+    });
+  }
+  passages.forEach(({words,last},i)=>{
+    const t=motion?clamp01((height*.95-starts[i])/(height*.31)):1;
+    if(t===last)return;
+    passages[i].last=t;
+    words.forEach((word,j)=>{
+      const fade=clamp01((t*(words.length+4)-j)/5);
+      word.style.setProperty('--ink',.57+.43*fade);
+      word.style.setProperty('--rise',(1-fade)*.3+'em');
+    });
+  });
+  const close=motion?Math.min(clamp01((extent-scrollY)/150),clamp01((endTop-height*.79)/(height*.2))):0;
+  outro.style.setProperty('--cut',close*100+'%');
+  outro.style.setProperty('--sweep',close*20+'px');
+}
+function jumpTrack(i,instant=false){
+  const step=cards[0].offsetHeight+parseFloat(getComputedStyle(deck).rowGap);
+  const start=scrollY+deck.getBoundingClientRect().top;
+  const top=start+step*i-$('header').offsetHeight-(phone.matches?56:innerHeight*.1);
+  scrollTo({top,behavior:instant||paused||motionPref.matches?'instant':'smooth'});
+}
+buttons.forEach((btn,i)=>btn.onclick=()=>jumpTrack(i));
+cards.forEach((card,i)=>{
+  card.addEventListener('focusin',e=>{
+    if(deck.classList.contains('deck-on')&&e.target.matches(':focus-visible'))jumpTrack(i,true);
+  });
+});
+
 const spreads=$$('.unfold'), links=$$('nav a');
 function setScroll(){
+  updateStory();
   let active;
   links.forEach(link=>{if($(link.hash).getBoundingClientRect().top<innerHeight*.4)active=link});
   for(const a of links){

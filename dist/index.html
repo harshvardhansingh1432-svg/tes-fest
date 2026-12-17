@@ -29,6 +29,7 @@
 <button class="btn primary register">Register <svg><use href="#diagonal"/></svg></button>
 <button id="menu" aria-label="Menu" aria-controls="links" aria-expanded="false"><i></i><i></i></button>
 </div>
+<div class="read-progress" aria-hidden="true"></div>
 </header>
 <main id="main">
 <div class="hero">
@@ -60,11 +61,18 @@
 <div><h2>About TES Fest</h2><div class="emblem" aria-hidden="true"></div></div><div><p class="lead">TES Fest is The Enigma Society’s flagship technical festival, built by students for people who love solving problems.</p><p>Spend Friday evening at Academia Hall. Go head to head in a coding bracket, race through three rounds of tech trivia, then bring your questions to the speakers. Join one track or stay for all three.</p></div></div>
 </section>
 <section class="wrap block" id="tracks">
+<div class="track-title">
 <h2>Event tracks</h2>
+<div class="chapter-meter" aria-hidden="true"><span id="track-number">01</span><span class="rail"></span>03</div>
+<div class="jump-list" role="group" aria-label="Jump to a track">
+<button aria-controls="track-0">Coding competition <svg><use href="#diagonal"/></svg></button>
+<button aria-controls="track-1">Technical quiz <svg><use href="#diagonal"/></svg></button>
+<button aria-controls="track-2">Round table <svg><use href="#diagonal"/></svg></button>
+</div></div>
 <div class="tracks">
-<article class="slot"><a class="track" href="#slot0" aria-label="Coding competition in the schedule"><div class="drawing" aria-hidden="true" data-shape="0"></div><small>5:00 PM · 90 min</small><h3>Coding competition <svg><use href="#diagonal"/></svg></h3><p>Work through algorithm and logic problems against the clock. Win your match to advance through the bracket.</p></a></article>
-<article class="slot"><a class="track" href="#slot1" aria-label="Technical quiz in the schedule"><div class="drawing" aria-hidden="true" data-shape="1"></div><small>6:30 PM · 60 min</small><h3>Technical quiz <svg><use href="#diagonal"/></svg></h3><p>Put your technical knowledge to the test in three rapid-fire rounds. Think fast as the questions jump between topics.</p></a></article>
-<article class="slot"><a class="track" href="#slot2" aria-label="Round table in the schedule"><div class="drawing" aria-hidden="true" data-shape="2"></div><small>7:30 PM · 90 min</small><h3>Round table <svg><use href="#diagonal"/></svg></h3><p>Join the speakers for a live panel and open Q&amp;A. Bring a question about computing or pick up a thread from the keynote.</p></a></article>
+<article class="slot" id="track-0"><a class="track" href="#slot0" aria-label="Coding competition in the schedule"><div class="drawing" aria-hidden="true" data-shape="0"></div><small>5:00 PM · 90 min</small><h3>Coding competition <svg><use href="#diagonal"/></svg></h3><p>Work through algorithm and logic problems against the clock. Win your match to advance through the bracket.</p></a></article>
+<article class="slot" id="track-1"><a class="track" href="#slot1" aria-label="Technical quiz in the schedule"><div class="drawing" aria-hidden="true" data-shape="1"></div><small>6:30 PM · 60 min</small><h3>Technical quiz <svg><use href="#diagonal"/></svg></h3><p>Put your technical knowledge to the test in three rapid-fire rounds. Think fast as the questions jump between topics.</p></a></article>
+<article class="slot" id="track-2"><a class="track" href="#slot2" aria-label="Round table in the schedule"><div class="drawing" aria-hidden="true" data-shape="2"></div><small>7:30 PM · 90 min</small><h3>Round table <svg><use href="#diagonal"/></svg></h3><p>Join the speakers for a live panel and open Q&amp;A. Bring a question about computing or pick up a thread from the keynote.</p></a></article>
 </div>
 </section>
 <section class="wrap block split" id="speakers">
