@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TES Fest 2027 | The Enigma Society</title>
+<meta name="description" content="Join The Enigma Society at Academia Hall on January 15, 2027 for a coding competition, a technical quiz and an open round table.">
+<meta name="theme-color" content="#050505">
+<link rel="icon" href="assets/mark.svg">
+<link rel="preload" as="font" type="font/woff2" href="assets/archivo.woff2" crossorigin>
+<link rel="preload" as="image" href="assets/knot.webp">
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body id="top">
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="diagonal" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="M12 3v17M5 13l7 7 7-7"/></symbol>
+<symbol id="date" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4m8-4v4"/></symbol>
+<symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 6v6l4 2"/></symbol>
+<symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5.5-8 12-8 12S4 15.5 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+</svg>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+<div class="wrap bar">
+<a class="brand" href="#top"><img width="39" height="36" alt="" src="assets/mark.svg">TES FEST</a>
+<nav id="links" aria-label="Main"><a href="#about">About</a><a href="#tracks">Tracks</a><a href="#speakers">Speakers</a><a href="#schedule">Schedule</a><a href="#faq">FAQs</a></nav>
+<button class="btn primary register">Register <svg><use href="#diagonal"/></svg></button>
+<button id="menu" aria-label="Menu" aria-controls="links" aria-expanded="false"><i></i><i></i></button>
+</div>
+</header>
+<main id="main">
+<div class="hero">
+<canvas aria-hidden="true" id="stars"></canvas>
+
+<div class="wrap stage">
+<div class="copy">
+<div class="overline"><span class="signal" aria-hidden="true"><i></i><i></i><i></i></span>The Enigma Society presents</div>
+<h1 aria-label="TES Fest 2027"><span>TES</span> <span>FEST</span><sup>’27</sup></h1>
+<p class="slogan">One night. Three challenges.</p>
+<div class="facts">
+<span><svg><use href="#date"/></svg>15 Jan 2027</span><span><svg><use href="#clock"/></svg>4:00 PM IST</span><span><svg><use href="#pin"/></svg>Academia Hall</span>
+</div>
+<div class="actions"><button class="btn primary register">Register now <svg><use href="#diagonal"/></svg></button>
+<a class="btn outline" href="#schedule">View schedule <svg><use href="#down"/></svg></a></div>
+</div>
+<div class="sculpture" aria-hidden="true">
+<div class="object"><img src="assets/knot.webp" alt="" width="1024" height="1024" fetchpriority="high"><div class="sheen"></div></div>
+</div>
+<button id="motion" aria-label="Pause animation" title="Pause animation"><svg viewBox="0 0 24 24"><path d="M8 5v14m8-14v14"/></svg></button>
+</div>
+</div>
+<section class="timer"><div class="wrap strip">
+<div class="deadline"><svg class="dial" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" stroke-dasharray="1.5 2.9" stroke-width="4"/><path d="M24 11v13l9 5" stroke-width="2.5"/></svg><div><h2>Registration closes in</h2><p>20 Dec 2026, 11:59 PM IST</p></div></div>
+<div class="digits" role="timer"><div><b>00</b>Days</div><i>:</i><div><b>00</b>Hours</div><i>:</i><div><b>00</b>Minutes</div><i>:</i><div><b>00</b>Seconds</div></div>
+<a class="explore" href="#about">Scroll to explore <svg><use href="#down"/></svg></a>
+</div></section>
+<section class="unfold" id="about"><div class="wrap block split">
+<div><h2>About TES Fest</h2><div class="emblem" aria-hidden="true"></div></div><div><p class="lead">TES Fest is The Enigma Society’s flagship technical festival, built by students for people who love solving problems.</p><p>Spend Friday evening at Academia Hall. Go head to head in a coding bracket, race through three rounds of tech trivia, then bring your questions to the speakers. Join one track or stay for all three.</p></div></div>
+</section>
+<section class="wrap block" id="tracks">
+<h2>Event tracks</h2>
+<div class="tracks">
+<article class="slot"><a class="track" href="#slot0" aria-label="Coding competition in the schedule"><div class="drawing" aria-hidden="true" data-shape="0"></div><small>5:00 PM · 90 min</small><h3>Coding competition <svg><use href="#diagonal"/></svg></h3><p>Work through algorithm and logic problems against the clock. Win your match to advance through the bracket.</p></a></article>
+<article class="slot"><a class="track" href="#slot1" aria-label="Technical quiz in the schedule"><div class="drawing" aria-hidden="true" data-shape="1"></div><small>6:30 PM · 60 min</small><h3>Technical quiz <svg><use href="#diagonal"/></svg></h3><p>Put your technical knowledge to the test in three rapid-fire rounds. Think fast as the questions jump between topics.</p></a></article>
+<article class="slot"><a class="track" href="#slot2" aria-label="Round table in the schedule"><div class="drawing" aria-hidden="true" data-shape="2"></div><small>7:30 PM · 90 min</small><h3>Round table <svg><use href="#diagonal"/></svg></h3><p>Join the speakers for a live panel and open Q&amp;A. Bring a question about computing or pick up a thread from the keynote.</p></a></article>
+</div>
+</section>
+<section class="wrap block split" id="speakers">
+<h2>Speakers</h2>
+<div><p class="lead">The evening opens with a keynote on <em>The Next Decade of Computing.</em></p><p>The Enigma Society will announce the keynote speaker, coding chair, quiz host and round table panelist here.</p></div>
+</section>
+<section id="schedule" class="unfold"><div class="wrap block split">
+<div><h2>Schedule</h2><p>Friday, 15 January 2027<br>Academia Hall · All times in IST</p>
+<a class="btn outline" download="TES-Fest-2027.ics" href="event.ics"><svg><use href="#date"/></svg>Add to calendar</a></div>
+<div class="list">
+<details><summary><time>4:00 PM</time>Gates open</summary><p>Check in at Academia Hall, collect your fest kit and find a seat.</p></details>
+<details><summary><time>4:30 PM</time>Opening &amp; keynote</summary><p>The Enigma Society welcomes attendees and introduces the keynote, The Next Decade of Computing.</p></details>
+<details id="slot0"><summary><time>5:00 PM</time>Coding competition</summary><p>The first match begins at 5 PM. The full bracket, including the final, runs for 90 minutes.</p></details>
+<details id="slot1"><summary><time>6:30 PM</time>Technical quiz</summary><p>Three rounds of rapid-fire questions with the quiz host.</p></details>
+<details id="slot2"><summary><time>7:30 PM</time>Round table</summary><p>The panel takes questions from the audience until the awards ceremony.</p></details>
+<details><summary><time>9:00 PM</time>Awards &amp; close</summary><p>The organizers announce the winners and wrap up TES Fest.</p></details>
+</div></div></section>
+<section id="faq" class="wrap block split">
+<h2>FAQs</h2><div class="list">
+<details><summary>Where is TES Fest?</summary><p>The event takes place on campus at Academia Hall. For directions, email <a href="mailto:fest@enigmasociety.dev">fest@enigmasociety.dev</a>.</p></details>
+<details><summary>Can I join just one track?</summary><p>Yes. Choose one track or attend all three. The events run back to back in the same hall.</p></details>
+<details><summary>When does registration close?</summary><p>The deadline is Sunday, 20 December 2026 at 11:59 PM India Standard Time.</p></details>
+<details><summary>How do I contact the organizers?</summary><p>Email The Enigma Society at <a href="mailto:fest@enigmasociety.dev">fest@enigmasociety.dev</a> for details about eligibility, team sizes or accessibility.</p></details>
+</div>
+</section>
+<div class="wrap end"><h2>TES FEST ’27</h2><button class="btn primary register">Register now <svg><use href="#diagonal"/></svg></button></div>
+</main>
+<footer class="wrap"><span>© 2027 The Enigma Society</span><a href="mailto:fest@enigmasociety.dev">fest@enigmasociety.dev</a><a href="#top">Back to top ↑</a></footer>
+<dialog aria-labelledby="reg-title">
+<button class="close" aria-label="Close"><svg><use href="#plus"/></svg></button>
+<img width="44" src="assets/mark.svg" alt="">
+<h2 id="reg-title">TES Fest registration</h2>
+<p id="instructions">Email The Enigma Society to request registration details. Your email app will open with a draft. The organizers will confirm how to sign up.</p>
+<p id="limit">Registration closes on 20 December 2026 at 11:59 PM IST.</p>
+<a class="btn primary" id="email" href="mailto:fest@enigmasociety.dev?subject=TES%20Fest%202027%20registration&amp;body=Hello%20Enigma%20Society%2C%0A%0APlease%20send%20me%20registration%20details%20for%20TES%20Fest%202027.%0A%0AName%3A%20%0ATrack%28s%29%20of%20interest%3A%20">Email organizers <svg><use href="#diagonal"/></svg></a>
+<button id="copy">Copy email address</button><span id="contact">fest@enigmasociety.dev</span>
+</dialog>
+</body></html>
